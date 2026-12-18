@@ -567,6 +567,21 @@ header .tools{gap:1px}header .tools button:not(.cta){min-width:44px;min-height:4
 }
 @media(max-width:760px){#exhibit .world:has(#machine3d .machineLabels>span) .mag{top:4px;right:4px;flex-direction:row}#exhibit .world:has(.machineLabels>span) .mag button{width:32px;min-height:32px}}
 @media(max-width:760px){#exhibit .world:has(#machine3d[data-pose=plan] .machineLabels>span) .mag{top:42%;left:3px;right:auto;flex-direction:column}}
+.cutName{position:absolute;transform:translateY(-50%);background:#142331ec;border-left:3px solid;padding:5px 9px;font-size:13px;color:#fff;white-space:nowrap;pointer-events:none}
+.cutName[hidden]{display:none!important}
+#exhibit .sizeKey{display:grid;grid-template-columns:1.1fr repeat(5,1fr);gap:1px;background:#354555;margin:12px 0}
+.sizeKey button{background:#182936;display:flex;justify-content:center;align-items:center;gap:9px;min-height:54px;color:white}
+.sizeKey small{color:#bdcbd7;font-size:12px}
+.sizeKey b{font:600 15px Arial}
+.sizeKey button:hover,.sizeKey button:focus-visible{background:#304657}
+.sizeKey .yardGo{color:#ffac50;font-weight:600}
+#exhibit:has([data-decks=yes]) .poseControls button[data-act=decks]{color:#ffae55}
+@media(max-width:1050px){.sizeKey .gradeItem{flex-direction:column;gap:4px}}
+@media(max-width:700px){#exhibit .sizeKey{grid-template-columns:repeat(3,1fr)}.sizeKey button,.sizeKey b{font-size:13px}.cutName{font-size:10px;padding:3px 4px}}
+
+.sizeKey button[aria-pressed=true]{background:#394a59;box-shadow:inset 0 -3px #ff941a}
+.machineLabels span.stockFocus{background:#ff9426!important;color:#101e2a!important;box-shadow:0 0 0 2px white;z-index:3}
+#exhibit .world:has([data-decks=yes]) .guide{display:none}
 </style><meta name="robots" content="noindex"></head><body>
 <header id="header"></header><main id="main"></main><footer id="footer"></footer>
 <dialog id="panel" aria-labelledby="panelTitle"></dialog>
@@ -815,6 +830,69 @@ function hansyMachine(k,type,x,z,h){
   for(let j=0;j<8;j++){let u=Math.PI*j/4;L([1.28*Math.cos(u),2.14,1.28*Math.sin(u)],[.959*Math.cos(u),2.861,.959*Math.sin(u)],.102,I)}
   skirt(0,2.179,1.357);label(0,1.668,1.342,1.34)
   return result([0,3.13,0],[0,-1.2,0])
+ }
+ // Three open decks and two staggered take-off belts. Dimensions are illustrative.
+ if(k.isK&&type==='hyz'){
+  const angle=.15,slope=Math.tan(angle),ends=[4.04,3.12,2.36],levels=[2.52,1.68,.84],tints=[0xf29a38,0x4babc2,0x90ac85]
+  const bed=(j,u)=>levels[j]-u*slope
+  for(const f of signs)for(const u of [-1.63,1.64]){
+   const c=f*1.13,v=bed(2,u)-.12
+   B(u,.064,c,.61,.126,.52,G)
+   for(let i=0;i<6;i++)R([u,.12+i*(v-.12)/6,c],[u,.15+i*(v-.12)/6,c],.144,H)
+   B(u,v,c,.46,.105,.45,I)
+  }
+  k.move(P(0,1.68),(o,t)=>{o.position.x=x+.029*Math.sin(t*19);o.position.y=h+1.68+.032*Math.cos(t*19)},()=>{
+   for(const f of signs){
+    const c=f*1.17
+    for(const u of [-2.08,-1.34,.64,2.05]){
+     B(u,bed(1,u),c,.114,2.06,.135,I)
+     for(const j of [0,1,2])F(u,bed(j,u),c+f*.08,.037,.074,G)
+    }
+    B(-.46,bed(1,-.46),c,.61,2.06,.12,W,0,0,-angle)
+    for(const [r,d,col] of [[.368,.145,G],[.295,.24,A],[.18,.28,H],[.083,.315,D]])F(-.46,bed(1,-.46),c+f*d*.48,r,d,col)
+    for(let i=0;i<8;i++)F(-.46+.324*Math.cos(i*.785),bed(1,-.46)+.324*Math.sin(i*.785),c+f*.16,.023,.045,W)
+   }
+   for(let j=0;j<3;j++){
+    const n=[10,15,22][j],m=[17,26,38][j]
+    for(let a=0;a<=n;a++)B(0,levels[j],(a/n-.5)*2.19,4.36,.033,.027,H,0,0,-angle)
+    for(let a=0;a<=m;a++){
+     const u=(a/m-.5)*4.32
+     B(u,bed(j,u)-.015,0,.034,.039,2.26,a%5?G:D,0,0,-angle)
+    }
+    for(const f of signs){
+     B(0,levels[j]-.048,f*1.155,4.46,.181,.141,W,0,0,-angle)
+     B(0,levels[j]+.062,f*1.16,4.46,.055,.164,tints[j],0,0,-angle)
+     B(0,levels[j]-.142,f*1.148,4.46,.043,.174,G,0,0,-angle)
+     for(let u=-1.94;u<=2;u+=.32)F(u,bed(j,u)-.038,f*1.236,.024,.044,H)
+    }
+   }
+   B(-2.166,1.996,0,.083,2.08,2.34,W)
+   label(1.34,2.507,1.244,1.02)
+  })
+  for(let j=0;j<3;j++){
+   const end=ends[j],v=bed(j,2.16)-.13,len=end-2.12,u=(end+2.12)/2
+   B(u,v-.04,0,len,.08,2.16,D)
+   for(let f of signs){
+    B(u,v-.079,f*1.1,len+.06,.16,.102,tints[j])
+    B(u,v+.028,f*1.1,len+.06,.045,.115,G)
+    if(j<2)L([2.11,v-.52,1.07*f],[end-.18,v-.12,1.07*f],.076,G)
+   }
+   if(j<2){
+    B(u,v-.215,0,len,.044,2.1,G)
+    for(let a of [2.19,end]){
+     F(a,v-.122,0,.115,2.21,H)
+     for(let f of signs)F(a,v-.122,f*1.175,.083,.13,D)
+    }
+   }
+  }
+  // Underflow pan drains to a central spout.
+  for(const f of signs){
+   B(1.04*f,.16,0,2.21,.058,1.95,H,0,0,f*.33)
+   B(0,-.35,f*.855,1.48,.073,1.18,G,-f*.88)
+  }
+  B(0,-.81,0,1.08,.28,.95,I)
+  k.deckFlow(x,h,z,levels,ends,slope)
+  return result([-1.76,2.79,0],[4.04,2.063,0])
  }
  const feed=type==='hgl'||type==='htk',incline=type==='hyz'?.225:0,mid=feed?1.312:1.69
  const y=a=>mid-a*Math.tan(incline)
@@ -1372,7 +1450,7 @@ function tipTruck(k,B,D,bar,stream,x,y,z){
  }
  stage(4)
  // G/H: three screens. Keep the lower bays clear for transverse collection.
- const outlets=[];nodes.screens=[]
+ const ports=[];nodes.screens=[]
  for(let i=0;i<3;i++){
   const z=[R,P,Q][i],h=i?4.8:3.5,head=i?17.06:17.27
   const m=machine(4,S,z,h)
@@ -1400,12 +1478,23 @@ function tipTruck(k,B,D,bar,stream,x,y,z){
    B(head-.5,h+3.91,z+sideSign*.41,.055,1.85,.83,gray)
    B(head,h+3.97,z+sideSign*.925,.104,1.97,.084,gray)
   }
-  chute([head,h+3.08,z],[S-1.76,h+2.58,z],i+2,1.66)
-  stream([S-1.76,h+2.58,z],[S+2.08,h+1.36,z],i+2,1.95,.17)
-  taper(S,h-.61,z,1.91,.48,1.15,ivory,4,.82)
+  chute([head,h+3.08,z],[S-1.82,h+2.91,z],i+2,1.66)
+  const top=[S+4.2,h+1.53,z],middle=[S+3.28,h+.69,z],lower=[S+2.52,h-.15,z]
+  ports.push([top,middle])
+  for(const [dx,dh] of [[4.04,2.063],[3.12,1.223],[2.36,.383]]){
+   for(const s of signs){
+     k.box(S+dx+.13,h+dh-.31,z+s*.702,.63,.902,.049,side,s*.958)
+     k.box(S+dx+.13+s*.292,h+dh-.31,z,.048,.51,1.94,gray,0,0,-s*.15)
+    }
+  }
+  chute(lower,[S+.29,h-.97,z],5,.64)
+  for(const f of signs){
+   k.box(S+f*.8,h-.59,z,.064,1.47,1.67,ivory,0,0,-f*.77)
+   k.box(S,h-.59,z+f*.61,1.48,1.29,.062,gray,f*.53)
+  }
   const bottom=[S,h-1.2,z]
   B(S,h-1.21,z,.82,.15,.79,side)
-  outlets.push([S+2.08,h+1.28,z])
+
   if(i)stream(bottom,[S,3.53,z],5,.56,.51)
   else stream(bottom,[S,2.26,z],5,.58,1.33)
   for(let s of signs){
@@ -1419,7 +1508,7 @@ function tipTruck(k,B,D,bar,stream,x,y,z){
  for(const [x,z,y,g] of [[b2,P-3.1,3.82,2],[b3,P-2.5,4.27,3]]){
   const low=.78,start=g===3?z-Math.sqrt(18.46**2-(y-low)**2):R-1.56,slope=(y-low)/(z-start)
   belt([x,low,start],[x,y,z],g,.84,y-(g===2?.72:2.65),[.26,.52,.76])
-  chute([outlets[0][0],4.73,R+(g===2?-.48:.48)],[x,low+slope*(R-start)+.14,R],g,.69)
+  chute(ports[0][g===2?0:1],[x,low+slope*(R-start)+.14,R],g,.69)
   for(const s of signs){
     const v=x+s*.51
     pillar(v,z-.78,.39,.39,.3)
@@ -1427,8 +1516,8 @@ function tipTruck(k,B,D,bar,stream,x,y,z){
    }
  }
  belt([b3,2.65,Q-3.1-8.502],[b3,2.65,Q-3.1],3,.86,1.57,[.18,.74])
- chute([22.3,5.92,P],[b3,2.78,P],3,.79)
- chute([22.3,5.92,Q+.35],[b3,.93,Q+1.42],6,.83)
+ chute(ports[1][0],[b3,2.78,P+.91],3,.79)
+ chute(ports[2][1],[b3,.93,Q+1.42],6,.83)
  // 14: common fines collector to 12.
  const end14=Q+3.75
  belt([S,3,end14-13.841],[S,3,end14],5,.93,2.22,[.32,.62,.95])
@@ -1443,8 +1532,9 @@ function tipTruck(k,B,D,bar,stream,x,y,z){
   [[b3,.78,Q+1.42],33.45,Q+13.08,6,5.46],
   [[S,.78,end14],11.7,Q+16.6,5,5.41]
  ]
- chute([22.24,5.95,P-.65],yard[1][0],8,.78)
- chute([22.24,5.95,Q-.66],yard[2][0],7,.77)
+ chute(ports[1][1],[24.91,4.11,P-.85],8,.72)
+ chute([24.91,4.11,P-.85],yard[1][0],8,.72)
+ chute(ports[2][0],yard[2][0],7,.77)
  nodes.yard=[]
  for(const [a,x,z,g,y] of yard){
   const h=y-1.03,dx=x-a[0],dz=z-a[2],r=Math.hypot(dx,dz)
@@ -1684,6 +1774,47 @@ let tones=oreLine?[0x886052,0x56454a,0x957764,0x6f5660]:[0xb6956b,0xab8a65,0x988
 taper(x,h*.5,z,.06,r,h,tones[j%4],30)
 for(let i=0;i<(oreLine?220:650);i++){let t=Math.sqrt(ran()),a=ran()*6.28,q=(.05+ran()*.073)*(1+.3*j);add(rock,x+Math.sin(a)*t*r,h*(1-t)+.02,z+Math.cos(a)*t*r,q,q*.75,q*.87,tones[i%4])}
 }
+// A particle follows one continuous path over each screen it encounters.
+k.deckFlow=(x,h,z,levels,ends,slope)=>{
+ const items=[],palette=[0xb49778,0x92765e,0xe4c294,0xcbb192,0x746151]
+ for(let j=0;j<4;j++){
+  for(let i=0;i<[85,115,160,185][j];i++){
+   const r=[.139,.099,.066,.047][j]*(.7+.54*ran())
+   const falls=[-1.78+1.12*ran(),-.51+.95*ran(),.64+.79*ran()]
+   items.push({j,r,falls,c:(ran()-.5)*(2.01-r*2),s:ran()*6.28,phase:ran(),shade:palette[i%5]})
+  }
+ }
+ const mesh=new T.InstancedMesh(new T.DodecahedronGeometry(1,0),new T.MeshStandardMaterial({roughness:.94,flatShading:true}),items.length)
+ mesh.userData.unitId=unitId;mesh.frustumCulled=false;mesh.instanceMatrix.setUsage(T.DynamicDrawUsage)
+ items.forEach((p,i)=>mesh.setColorAt(i,new T.Color(p.shade)))
+ S.add(mesh)
+ motions.push({root:mesh,update:(o,t)=>{
+  if(!o.visible)return
+  for(let i=0;i<items.length;i++){
+   const {j,r,falls,c,s,phase}=items[i],end=ends[j]??2
+   const travel=j===3?falls[2]+4.13:end+2.64,u=-1.97+((phase+t*1.28/travel)%1)*travel
+   let v=2.52-Math.min(2.16,u)*slope,xx=u,zz=c
+   for(let a=0;a<j;a++){
+    const f=Math.min(1,Math.max(0,(u-falls[a])/.35))
+    v-=.84*f*f
+   }
+   if(j===3&&u>falls[2]){
+    const f=Math.min(1,(u-falls[2])/.35),p=Math.min(1,Math.max(0,(u-falls[2]-.35)/1.13))
+    xx=falls[2]*(1-p);zz=c*(1-.78*p)
+    v=(.84-falls[2]*slope)*(1-f*f)+(.38*falls[2]*(1-p)-p*.34)*f*f
+    if(p===1){v-=Math.min(1,(u-falls[2]-1.48)/.68)**2*1.15}
+   }else if(u>2.16){
+    v-=.13*Math.min(1,(u-2.16)/.15)
+    if(u>end){const d=(u-end)/.67;xx=end+.16*d;v-=.54*d*d;zz=c*(1-.64*d)}
+   }
+   const bounce=u<2.16?.073*Math.abs(Math.sin(t*15+s))+.028*Math.cos(t*19):0
+   scratch.position.set(x+xx,h+v+r*.89+bounce,z+zz)
+   scratch.rotation.set(s+u*.73,s*.8,u*1.7);scratch.scale.set(r,r*.75,r*.9)
+   scratch.updateMatrix();o.setMatrixAt(i,scratch.matrix)
+  }
+  o.instanceMatrix.needsUpdate=true
+ }})
+}
 function machine(i,x,z,h){stage=i;const id=k.beginUnit(),node=hansyMachine(k,list[i][0],x,z,h);k.endUnit();return {...node,x,z,h,id}}
 const nodes=(oreLine?hebeiSite:kazakhSite)({k,B,D,bar,taper,belt,stage:i=>stage=i,machine,stream,pile})
 
@@ -1745,11 +1876,12 @@ const walls=S.children.filter(o=>o.userData.stage===-2||o.userData.stage===-3)
 const cameraPose=()=>{
 let all=preset==='plan',f=focus>=0?nodes[focus]:null
 if(preset==='unit'&&f){
+ if(!oreLine&&focus===4)return [f.x+1.08,f.h+1.09,f.z,9.1,5.72,12]
  const tall=oreLine&&focus===2,cone=oreLine&&focus===3
  return [f.x,f.h+(tall?3.09:cone?2.23:focus===0?1:1.48),f.z,tall?8:6.6,tall?8.55:cone?6.55:5.85,13]
 }
 if(!oreLine){
- if(f)return focus===0?[-22,7.28,-18,22.4,17.7,24]:focus===4?[f.x+.23,f.h-.4,f.z,19,12,18]:[f.x,f.h+1.99,f.z-1.2,16.5,14.4,15]
+ if(f)return focus===0?[-22,7.28,-18,22.4,17.7,24]:focus===4?[f.x+1.35,f.h+.13,f.z,12.9,8.2,14]:[f.x,f.h+1.99,f.z-1.2,16.5,14.4,15]
  if(all)return [2,2,1,89,72,132]
  if(preset==='yard')return [26,2.7,1.25,host.clientWidth<550?78:66,38,79]
  if(preset==='reverse')return [2,3,-1,94,46,103]
@@ -1759,6 +1891,10 @@ return f?[f.x,f.h+(oreLine&&focus===2?3.3:oreLine&&focus===3?2.65:1.45),f.z,oreL
 }
 function setCamera(key,idx=-1){
 focus=idx;preset=key;host.dataset.pose=key
+host.dataset.decks=(!oreLine&&key==='unit'&&idx===4)?'yes':'no'
+for(const el of host.querySelectorAll('.stockFocus'))el.classList.remove('stockFocus')
+for(const el of host.closest('#exhibit').querySelectorAll('.gradeItem'))el.setAttribute('aria-pressed','false')
+if(key==='yard')guideOn=true
 const isolated=key==='unit'
 S.traverse(o=>{if(o.isMesh)o.visible=!isolated||o.userData.unitId===nodes[idx].id})
 R.shadowMap.needsUpdate=true
@@ -1774,6 +1910,7 @@ if(!oreLine&&idx<0){
 if(!oreLine&&key==='detail'&&idx===2){yaw=-1.19;pitch=.29}
 if(isolated){pitch=[.55,.56,.94,1.01,.47][idx];yaw=[.52,-.52,.39,.44,.37][idx]}
 else if(key==='detail'&&idx>=1&&idx<=3)pitch=idx===1?.48:oreLine?.59:.34
+if(!oreLine&&idx===4){yaw=isolated?.24:.27;pitch=isolated?.115:.135}
 zoom=1;lastKey=''
 for(let el of host.parentNode.querySelectorAll('[data-act^="pose:"]'))el.classList.toggle('sel',el.dataset.act==='pose:'+key)
 }
@@ -1801,8 +1938,14 @@ const strokes=pins.map(()=>{let l=document.createElementNS('http://www.w3.org/20
 const tags=(nodes.yard||[]).map((pt,i)=>{
  let tag=document.createElement('span')
  tag.style.cssText='position:absolute;transform:translate(-50%,-50%);background:#0a1c2fe8;border-left:3px solid #ff9000;color:white;font:600 clamp(10px,1vw,14px) Arial;padding:5px 7px;white-space:nowrap;pointer-events:none'
- tag.textContent=['0–5 mm','20–40 mm','10–20 mm','5–10 mm',en?'Belt 12':'12 号带出料'][i]
+ tag.textContent=[ '08 · 0–5 mm','09 · 20–40 mm','10 · 10–20 mm','11 · 5–10 mm',en?'12 · TBC':'12 · 待核'][i]
  overlay.appendChild(tag);return tag
+})
+const cuts=oreLine?[]:['上层带','中层带','下层','筛下料'].map((text,i)=>{
+ const el=document.createElement('b')
+ el.className='cutName';el.textContent=en?['Upper belt','Middle belt','Lower deck','Fines'][i]:text
+ el.style.borderColor=['#ff9d33','#54c8e8','#adce8b','#ddd'][i]
+ overlay.appendChild(el);return el
 })
 const screenPins=(nodes.screens||[]).map((m,i)=>{
  const tag=document.createElement('span')
@@ -1810,12 +1953,28 @@ const screenPins=(nodes.screens||[]).map((m,i)=>{
  tag.textContent=String(i+18)
  overlay.appendChild(tag);return tag
 })
+function highlightStock(i){
+ tags.forEach((e,j)=>e.classList.toggle('stockFocus',i===j))
+ host.closest('#exhibit').querySelectorAll('.gradeItem').forEach((e,j)=>e.setAttribute('aria-pressed',String(i===j)))
+}
 function labels(){
 let W=host.clientWidth,H=host.clientHeight,key=[W,H,yaw,pitch,zoom,active,focus,preset,guideOn].join('/')
 if(key===lastKey)return;lastKey=key
-overlay.hidden=!guideOn||preset==='unit'
+const decks=!oreLine&&preset==='unit'&&focus===4
+overlay.hidden=!decks&&(!guideOn||preset==='unit')
+cuts.forEach((el,i)=>{
+ el.hidden=!decks
+ if(!decks)return
+ const f=nodes[4],p=V(f.x+[4.12,3.21,2.47,0][i],f.h+[2.06,1.22,.38,-.88][i],f.z+1.08).project(C)
+ el.hidden=Math.abs(p.x)>.98||Math.abs(p.y)>.98
+ el.style.left=Math.max(3,Math.min(W-el.offsetWidth-3,(1+p.x)*W*.5+3))+'px'
+ el.style.top=Math.max(14,Math.min(H-14,(1-p.y)*H*.5))+'px'
+})
 const labelSwitch=host.closest('#exhibit').querySelector('[data-act="showLabels"]')
-if(labelSwitch)labelSwitch.hidden=preset==='unit'
+if(labelSwitch){
+ labelSwitch.hidden=preset==='unit'
+ labelSwitch.textContent=preset==='yard'?(guideOn?(en?'Hide sizes':'隐藏粒径'):(en?'Show sizes':'显示粒径')):(guideOn?(en?'Hide labels':'隐藏型号'):(en?'Show labels':'显示型号'))
+}
 screenPins.forEach((el,i)=>{
  const m=nodes.screens[i],p=V(m.x,m.h+2,m.z).project(C)
  el.hidden=preset!=='plan'||Math.abs(p.x)>.97||Math.abs(p.y)>.94
@@ -1824,12 +1983,12 @@ screenPins.forEach((el,i)=>{
 tags.forEach((el,i)=>{
  const p=V(...nodes.yard[i]).project(C)
  el.hidden=preset!=='yard'||Math.abs(p.x)>.98||Math.abs(p.y)>.95||p.z>1
- el.style.left=Math.max(42,Math.min(W-42,(1+p.x)*W/2))+'px'
- el.style.top=Math.max(20,Math.min(H-20,(1-p.y)*H/2))+'px'
+ el.style.left=Math.max(el.offsetWidth/2+1,Math.min(W-el.offsetWidth/2-1,(1+p.x)*W/2))+'px'
+ el.style.top=Math.max(20,Math.min(H-20,(1-p.y)*H/2+(W<500&&i===2?20:0)))+'px'
 })
 let pts=nodes.map(({x,z,h},i)=>{
 let p=V(x,h+1.42,z).project(C)
-let show=preset!=="yard"&&(!oreLine||preset!=='site'||i===2||i===3)&&p.z<1&&p.z>0&&Math.abs(p.x)<1.04&&Math.abs(p.y)<1.1&&(preset!=='detail'||i===focus)
+let show=!decks&&preset!=="yard"&&(!oreLine||preset!=='site'||i===2||i===3)&&p.z<1&&p.z>0&&Math.abs(p.x)<1.04&&Math.abs(p.y)<1.1&&(preset!=='detail'||i===focus)
 pins[i].style.display=show?'flex':'none';strokes[i].style.display=show?'block':'none'
 return {i,X:(p.x+1)*W*.5,Y:(1-p.y)*H*.5,show}})
 for(let row of [0,1]){
@@ -1877,7 +2036,7 @@ el.onwheel=e=>{if(e.ctrlKey||e.shiftKey){e.preventDefault();zoom=Math.max(.7,Mat
 flow();;R.setSize(Math.max(1,host.clientWidth),Math.max(1,host.clientHeight),false);render()
 return {
 select(i){active=i;if(i>=0)setCamera(preset==="unit"?"unit":"detail",i);else if(focus>=0)setCamera("site");for(let m of actors){let h=m.userData.stage===i;m.material.emissive.setHex(h?0x291000:0);m.material.color.setScalar(i<0||h?1:.84)}render()},
-magnify(factor){zoom=Math.max(.7,Math.min(2.4,zoom*factor));render()},
+highlight(i){highlightStock(i)},magnify(factor){zoom=Math.max(.7,Math.min(2.4,zoom*factor));render()},
 reset(){setCamera("site");render()},pose(p){setCamera(p,p==="unit"?active:-1);render()},guides(){guideOn=!guideOn;render();return guideOn},
 play(b){running=!!b;if(running&&!frame)frame=requestAnimationFrame(tick);render()},
 destroy(){dead=true;cancelAnimationFrame(frame);resize.disconnect();obs.disconnect();S.traverse(o=>{o.geometry?.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose()});grain.dispose();tile.dispose();badge.dispose();R.dispose();R.forceContextLoss();el.remove();overlay.remove()}
@@ -1964,7 +2123,7 @@ const routes=[
 ['me','ME116','粗碎','Primary','颚式破碎机','Jaw crusher','飞轮带动偏心轴，动颚靠近定颚时压碎河卵石，张开时排料。','Compression splits rounded stones into coarse angular pieces.'],
 ['sh','SH440','中碎','Secondary','单缸圆锥破碎机','Single-cylinder cone crusher','动锥偏心摆动，破碎腔一侧收紧挤压石块，另一侧张开排料。','Coarse fragments are reduced to smaller pieces of mixed sizes.'],
 ['hvs','HVS7150','整形','Shaping','立轴冲击破碎机','Vertical shaft impact crusher','碎石在高速冲击下破碎整形，粒形趋于饱满，同时产生细料。','Impacts reshape fragments into more equidimensional particles and produce fines.'],
-['hyz','HYZ2060-3','筛分','Screening','圆振筛','Circular vibrating screen','按粒径分出四档骨料。项目公布的规格为 0–5、5–10、10–20、20–40 mm。','Four product sizes are reported for this project: 0–5, 5–10, 10–20 and 20–40 mm.']],
+['hyz','HYZ2060-3','筛分','Screening','圆振筛','Circular vibrating screen','上层、中层分别接料，细料穿过筛网落入底斗。点「分层筛分」看内部，点「成品粒径」看料堆。','See Deck view for the upper and middle take-off belts or Product sizes for the stockpiles.']],
 [['hgl','HGL1860-2V','给料','Feeding','振动给料机','Vibrating feeder','带棱角的大块铁矿石沿给料槽送入粗碎段。','Large, angular pieces of iron ore are metered into primary crushing.'],
 ['me','ME160','粗碎','Primary','颚式破碎机','Jaw crusher','动颚周期性靠近和离开定颚，原矿受压破裂后向下排出。','The jaws compress run-of-mine ore into coarse fragments.'],
 ['sh','SH870','中碎','Secondary','单缸液压圆锥破碎机','Single-cylinder cone crusher','动锥偏心摆动，矿块在动锥与定锥之间受到挤压，形成较小颗粒。','The cone reduces coarse feed to smaller, angular fragments.'],
@@ -1973,10 +2132,13 @@ const routes=[
 projects[1][8]='HTK1142-2V / ME116 / SH440 / HVS7150 / HYZ2060-3'
 projects[2][8]='HGL1860-2V / ME160 / SH870 / MH500 / HMS2461-2'
 projects[1][3]='哈萨克斯坦河卵石 EPC 项目'
+function gradeStrip(){
+ return '<div class="sizeKey">'+btn('pose:yard',t('成品粒径','Stockyard')+icon('diagonal',15),'yardGo')+['0–5','20–40','10–20','5–10',''].map((v,i)=>btn('stock:'+i,'<small>'+t((i+8)+' 号带','Belt '+(i+8))+'</small><b>'+(v?v+' mm':t('粒级待核','TBC'))+'</b>','gradeItem')).join('')+'</div>'
+}
 function showStage(n){
 step=n;scene?.select(n)
 let f=routes[lineIndex][n],p=projects[lineIndex+1]
-$('#stageDesc').innerHTML='<div class="enter"><strong>'+(f?f[1]+' · '+lang(f,4):lang(p,3)+' · '+p[5]+' t/h')+'</strong><p>'+(f?lang(f,6):lineIndex?t('沿共用检修平台查看圆锥破碎机组、上方分料溜槽和后方输送设备。','Look along the shared platform at the cone crushers, overhead chutes and conveyors.'):t('从卸料平台沿主带到首筛，再看圆锥破与立轴冲击破的两组往返皮带。切换「成品区」查看各堆料点。','Follow the jaw crusher to the first screen, then trace the cone and impact circuits. Choose Stockyard to see the discharge points.'))+'</p></div>'+'<div class="ref26">'+(f?arrowBtn('catalog:'+products26.findIndex(p=>p.id===f[0]),t('设备参数','Specifications')):'')+arrowBtn('project:'+(lineIndex+1),t('看项目实拍','Site photos'))+'</div>'
+$('#stageDesc').innerHTML='<div class="enter"><strong>'+(f?f[1]+' · '+lang(f,4):lang(p,3)+' · '+p[5]+' t/h')+'</strong><p>'+(f?lang(f,6):lineIndex?t('沿共用检修平台查看圆锥破碎机组、上方分料溜槽和后方输送设备。','Look along the shared platform at the cone crushers, overhead chutes and conveyors.'):t('从卸料平台沿主带到首筛，再看圆锥破与立轴冲击破的两组往返皮带。切换「成品粒径」查看各堆料点。','Follow the jaw crusher to the first screen, then trace the cone and impact circuits. Choose Product sizes to see the discharge points.'))+'</p></div>'+'<div class="ref26">'+(f?arrowBtn('catalog:'+products26.findIndex(p=>p.id===f[0]),t('设备参数','Specifications')):'')+arrowBtn('project:'+(lineIndex+1),t('看项目实拍','Site photos'))+'</div>'
 $$('#exhibit .phaseList button').forEach((b,i)=>b.classList.toggle('active',i===n))
 }
 function initialize(){
@@ -2009,9 +2171,9 @@ running=play
 let line=routes[lineIndex],names=lineIndex?t(['原矿','粗碎矿块','中碎矿粒','细碎矿粒','粗细分级'],['Run of mine','Coarse ore','Crushed ore','Fine ore','Size cuts']):t(['河卵石','粗碎石','中碎石','整形料','四档骨料'],['Gravel','Coarse rock','Crushed stone','Shaped stone','Four grades'])
 $('#exhibit').innerHTML=`<div class="wrap block"><div class="flowHead">${heading('INTERACTIVE 3D',t('三维工艺展厅','Interactive plant'))}<div class="pickLine">${btn('plant:0',t('砂石骨料','Aggregates'),lineIndex?'':'active')}${btn('plant:1',t('矿石','Iron ore'),lineIndex?'active':'')}</div></div>
 <div id="stageDesc"></div>
-<div class="photoTools"><div class="poseControls">${btn("pose:site",t("现场视角","Site view"),"sel")}${btn("pose:plan",t("全线俯视","Overview"))}${lineIndex?"":btn("pose:reverse",t("反向视角","Reverse"))+btn("pose:yard",t("成品区","Stockyard"))}${btn("pose:unit",t("单机观察","Isolate"))}${btn("showLabels",t("隐藏型号","Hide labels"))}</div><div id="controlMount"></div></div><div class="world"><div id="machine3d"></div><div class="guide">${t('拖动旋转 · 点选设备','Drag to orbit · Select equipment')}</div><div class="mag">${btn("magnify:1.18",icon("plus",18),"",t("放大","Zoom in"))}${btn("magnify:0.847","−","",t("缩小","Zoom out"))}</div><div class="viewportTools">${btn('animate',running?t('Ⅱ  暂停演示','Ⅱ  Pause'):t('▶  启动演示','▶  Start flow'))}${btn('reset',t('重置视角','Reset view'))}</div></div>
+<div class="photoTools"><div class="poseControls">${btn("pose:site",t("现场视角","Site view"),"sel")}${btn("pose:plan",t("全线俯视","Overview"))}${lineIndex?"":btn("pose:reverse",t("反向视角","Reverse"))+btn("decks",t("分层筛分","Deck view"))+btn("pose:yard",t("成品粒径","Product sizes"))}${btn("pose:unit",t("单机观察","Isolate"))}${btn("showLabels",t("隐藏型号","Hide labels"))}</div><div id="controlMount"></div></div><div class="world"><div id="machine3d"></div><div class="guide">${t('拖动旋转 · 点选设备','Drag to orbit · Select equipment')}</div><div class="mag">${btn("magnify:1.18",icon("plus",18),"",t("放大","Zoom in"))}${btn("magnify:0.847","−","",t("缩小","Zoom out"))}</div><div class="viewportTools">${btn('animate',running?t('Ⅱ  暂停演示','Ⅱ  Pause'):t('▶  启动演示','▶  Start flow'))}${btn('reset',t('重置视角','Reset view'))}</div></div>
 <div class="phaseList">${line.map((v,i)=>btn('phase:'+i,'<b>0'+(i+1)+'　'+lang(v,2)+'</b><canvas width="248" height="90"></canvas><span>'+names[i]+'</span>')).join('')}</div>
-<div class="flowNote">${lineIndex?t('依据翰熙现场照片重建可见区域。遮挡部分、设备数量、间距、坡度与输送路径为示意，粒径、动作幅度和转速仅作演示。','Based on Hansy site photographs. Hidden areas, equipment counts, spacing, flow, motion and particle sizes are illustrative.'):t('按项目布置图截图与现场照片重建。局部分流、钢结构和设备外形为示意，12 号带出料粒级待核。','Based on layout views and site photos. Splits, structures and machinery are illustrative. Belt 12 grade unconfirmed.')}</div></div>`
+${lineIndex?"":gradeStrip()}<div class="flowNote">${lineIndex?t('依据翰熙现场照片重建可见区域。遮挡部分、设备数量、间距、坡度与输送路径为示意，粒径、动作幅度和转速仅作演示。','Based on Hansy site photographs. Hidden areas, equipment counts, spacing, flow, motion and particle sizes are illustrative.'):t('按项目布置图截图与现场照片重建。筛层、分流、钢结构及颗粒比例为示意，12 号带出料粒级待核。','Based on layout views and site photos. Decks, transfers, structures and particle sizes are illustrative. Belt 12 grade unconfirmed.')}</div></div>`
 $$('.phaseList canvas').forEach(sample)
 $('#controlMount').append($('.viewportTools'));showStage(-1);observer=new IntersectionObserver(entries=>{if(!entries[0].target.isConnected)return;if(entries[0].isIntersecting){initialize();scene?.play(running)}else scene?.play(false)},{rootMargin:'110px'});observer.observe($('#machine3d'))
 }
@@ -2020,8 +2182,8 @@ $('#controlMount').append($('.viewportTools'));showStage(-1);observer=new Inters
 document.addEventListener('click',e=>{
 let el=e.target.closest('[data-act]');if(!el)return;let [a,v]=el.dataset.act.split(':')
 if(a==='to3d'){if(dlg.open)dlg.close();if(+v!==lineIndex){let play=running;disposeScene();lineIndex=+v;buildExhibit(play)}else{showStage(-1);scene?.reset()}$('#exhibit').scrollIntoView()}
-if(a==='pose'){showStage(v==='unit'?(step<0?1:step):-1);scene?.pose(v);if(!lineIndex&&v==='plan')$('#stageDesc p').textContent=t('橙色编号对应图纸筛分站 18、19、20。相邻轴线间距依次为 19.1 米和 9 米。','Orange numbers identify screens 18, 19 and 20. The centre spacings are 19.1 m and 9 m.');if(!lineIndex&&v==='yard')$('#stageDesc p').textContent=t('四档成品为 0–5、5–10、10–20、20–40 mm。12 号带末端另设堆料点，粒级待核。','Product sizes are 0–5, 5–10, 10–20 and 20–40 mm. The grade at belt 12 is unconfirmed.')}
-if(a==='showLabels'&&scene){el.textContent=scene.guides()?t('隐藏型号','Hide labels'):t('显示型号','Show labels')}
+if(a==='stock'){showStage(-1);scene?.pose('yard');scene?.highlight(+v);if($('#machine3d').getBoundingClientRect().top<$('#header').offsetHeight)$('#machine3d').scrollIntoView({block:'center'});$('#stageDesc p').textContent=+v===4?t('12 号带另设出料点，粒级待核。','Belt 12 grade is unconfirmed.'):t('成品带 ','Belt ')+(8+Number(v))+' · '+['0–5','20–40','10–20','5–10'][+v]+' mm'}if(a==='decks'){showStage(4);scene?.pose('unit');$('#stageDesc p').textContent=t('三层筛分原理示意。上层带接粗料，中层带接较小颗粒，透筛细料落入下方料斗。各层筛孔与实际分流以现场配置为准。','Three-deck illustration. Separate upper and middle belts collect retained particles. Fines drop below the decks. Actual apertures and routing vary.')}if(a==='pose'){showStage(v==='unit'?(step<0?1:step):-1);scene?.pose(v);if(!lineIndex&&v==='plan')$('#stageDesc p').textContent=t('橙色编号对应图纸筛分站 18、19、20。相邻轴线间距依次为 19.1 米和 9 米。','Orange numbers identify screens 18, 19 and 20. The centre spacings are 19.1 m and 9 m.');if(!lineIndex&&v==='yard')$('#stageDesc p').textContent=t('四档成品为 0–5、5–10、10–20、20–40 mm。12 号带末端另设堆料点，粒级待核。','Product sizes are 0–5, 5–10, 10–20 and 20–40 mm. The grade at belt 12 is unconfirmed.')}
+if(a==='showLabels'&&scene){scene.guides()}
 if(a==='factory')factoryView(+v)
 if(a==='frame')$('.tourShots>.wide').src=imgs[v]
 
